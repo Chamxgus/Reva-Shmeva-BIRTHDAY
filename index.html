@@ -30,6 +30,7 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 #gate.gone{opacity:0;pointer-events:none}
 #gate h1{font-size:clamp(40px,9vw,76px);font-weight:900;line-height:1.02;margin:0 0 10px;letter-spacing:-.02em}
 #gate p{margin:0 0 28px;color:#c9d2e2}
+#gate p:last-child{margin:16px 0 0}
 #gate .btn{background:var(--sage);color:var(--navy);font-size:19px;padding:16px 34px}
 </style>
 <div id="gate">
@@ -134,6 +135,7 @@ header p{margin:6px 0 0;color:var(--soft)}
 @media(max-width:520px){.row{grid-template-columns:22px minmax(0,6em) minmax(0,1fr) auto}.row .pts small{display:none}}
 .note{text-align:center;padding-top:16px}
 .note h3{font-size:28px;font-weight:900;margin:0 0 8px}
+.note p{text-align:left;max-width:62ch;margin:0 auto;font-size:18px;line-height:1.7}
 footer{text-align:center;color:var(--soft);font-size:14px;padding-bottom:48px}
 </style>
 <section class="band" id="finale">
@@ -147,7 +149,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding-bottom:48px}
   </div>
   <div class="note">
     <h3>from me</h3>
-    <p>hai revy. i love you so much and im wishing you a happy birthday; even if you are still recovering. you are such a kind, amazing, sweet soul and i wish the best for you. im trying my ABSOLUTE best to not make this message about how much i love you, but rather how amazing you are (since its your birthday). this is quite difficult for me, not because you arent awesome, but because i appreciate you so much for what you mean to me. i know i know, its selfish. but never forget what a beast you are on your own. im so proud of you for having endless courage, grit, intelligence, and care in your heart. you are someone i aspire to be more like, and have already learned a LOT from. your emotional intelligence, social iq, reading stamina, creative vision, multitude of passions, dtermination, maturity, and resiliency are all just examples of what i admire. you are also very nice to me and there for me so thats a plus :) anyways i love you and happy birthday. i should stop stalling at the airport and visit you now; bye!!</p>
+    <p>hai revy. i love you so much and im wishing you a happy birthday; even if you are still recovering. you are such a kind, amazing, sweet soul and i wish the best for you. im trying my ABSOLUTE best to not make this message about how much i love you, but rather how amazing you are (since its your birthday). this is quite difficult for me, not because you arent awesome, but because i appreciate you so much for what you mean to me. i know i know, its selfish. but never forget what a beast you are on your own. im so proud of you for having endless courage, grit, intelligence, and care in your heart. you are someone i aspire to be more like, and have already learned a LOT from. your emotional intelligence, social iq, reading stamina, creative vision, multitude of passions, determination, maturity, and resiliency are all just examples of what i admire. you are also very nice to me and there for me so thats a plus :) anyways i love you and happy birthday. i should stop stalling at the airport and visit you now; bye!!</p>
   </div>
 </section>
 <footer>made with love <3</footer>
@@ -434,7 +436,7 @@ function reveal(){
 $('#reveal').addEventListener('click', reveal);
 
 // gate
-$('#open').addEventListener('click', () => { $('#gate').classList.add('gone'); playSong(0); });
+$('#open').addEventListener('click', () => { $('#gate').classList.add('gone'); shuffle = true; nextShuffle(); });
 
 setSpeed(speed); paint(); paintChips();
 // when the last star lights inside the player, scroll to the quiz on close
