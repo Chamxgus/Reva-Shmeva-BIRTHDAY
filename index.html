@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>happy birthday, reva</title>
+<meta name="claude:search" content="A birthday page shaped like a navy night sky: each friend's video message is a star in a constellation that plays when tapped. After watching, she rates each video on three five-star scales; when every star is lit, a short quiz compares her answers with a scoreboard of everyone's points. Pastel sage, cream, navy and wine, with a soundtrack picker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, quiet, a little dreamy; lowercase everything, like a handwritten playlist
+   IDEA: a constellation where every friend is a star; watching their video lights it wine-red
+   PICTURE: navy night sky with twinkling dust and big round pastel star-buttons joined by thin lines
+   COLOUR and TYPE: cream ground, pastel sage leads, wine for warm moments, navy for night and ink; Nunito heavy lowercase
+   LAYOUT: gate > title + progress > the sky > surprise button > soundtrack > quiz + scoreboard > note */
+:root{color-scheme:light dark;
+--bg:light-dark(#F2E9DC,#101a2e);--ink:light-dark(#1A2B4C,#F2E9DC);--soft:light-dark(#5b6880,#b3bccd);
+--sage:#b7c9b0;--sage-d:light-dark(#6f8a69,#b7c9b0);--sage-l:light-dark(#e2eadb,#1d2a45);
+--navy:#1A2B4C;--navy2:#2a4170;--wine:#7A1736;--rose:#c4687f;--cream:#F2E9DC;--card:light-dark(#fbf6ee,#17233d);--line:light-dark(#ddd2c1,#2a3a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,ui-rounded,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;color:inherit}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.btn{border:0;border-radius:999px;min-height:48px;padding:12px 24px;font-weight:800;font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.96)}.btn:disabled{opacity:.4;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#gate{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 80% at 50% 0%,var(--navy2),var(--navy) 70%);display:grid;place-items:center;text-align:center;color:var(--cream);padding:24px;transition:opacity .8s}
+#gate.gone{opacity:0;pointer-events:none}
+#gate h1{font-size:clamp(40px,9vw,76px);font-weight:900;line-height:1.02;margin:0 0 10px;letter-spacing:-.02em}
+#gate p{margin:0 0 28px;color:#c9d2e2}
+#gate .btn{background:var(--sage);color:var(--navy);font-size:19px;padding:16px 34px}
+</style>
+<div id="gate">
+  <div>
+    <h1>for reva</h1>
+    <p>turn your sound on</p>
+    <button class="btn" id="open">open your sky</button>
+  </div>
+</div>
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;padding-bottom:20px}
+header h2{font-size:clamp(34px,6vw,52px);font-weight:900;line-height:1.05;margin:0;letter-spacing:-.02em;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--soft)}
+.prog{min-width:220px;flex:0 1 300px}
+.prog b{font-weight:800}
+.meter{height:12px;border-radius:99px;background:var(--sage-l);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--rose),var(--wine));border-radius:99px;transition:width .6s}
+</style>
+<header class="band">
+  <div>
+    <h2>happy birthday, reva</h2>
+    <p>the people who love you left you little stars. tap one.</p>
+  </div>
+  <div class="prog"><span id="progtxt"></span><div class="meter"><i id="bar"></i></div></div>
+</header>
+
+<style>
+.skywrap{padding:0 max(3vw,10px)}
+#sky{position:relative;border-radius:28px;overflow:hidden;background:radial-gradient(90% 70% at 30% 10%,var(--navy2),var(--navy) 75%);min-height:360px;box-shadow:0 24px 60px -30px #0b1426}
+#dust,#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.d{position:absolute;border-radius:50%;background:var(--cream);animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:var(--cream);padding:0;width:120px}
+.orb{width:clamp(64px,10vw,86px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e4eedf,var(--sage) 55%,#8aa383);box-shadow:0 0 0 6px #b7c9b022,0 0 40px #b7c9b055;transition:transform .2s,box-shadow .2s}
+.node:hover .orb{transform:scale(1.08);box-shadow:0 0 0 10px #b7c9b033,0 0 60px #b7c9b088}
+.node.seen .orb{background:radial-gradient(circle at 35% 30%,#e3a3b2,var(--rose) 45%,var(--wine));box-shadow:0 0 0 6px #c4687f2e,0 0 44px #c4687f77}
+.orb svg{width:42%;height:42%}
+.node .nm{font-weight:800;font-size:16px;text-shadow:0 2px 8px #000a;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node .ln{font-size:13px;color:#c9d2e2;margin-top:-6px;white-space:nowrap}
+</style>
+<div class="skywrap">
+  <div id="sky"><div id="dust"></div><svg id="lines"></svg></div>
+</div>
+
+<style>
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding-top:28px;padding-bottom:8px}
+#surprise{background:var(--wine);color:var(--cream);font-size:19px;padding:16px 32px}
+#surprise svg{width:20px;height:20px}
+#reset{background:none;color:var(--soft);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px;min-height:44px;border:0}
+</style>
+<div class="acts band">
+  <button class="btn" id="surprise"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>surprise me</button>
+  <button id="reset">start over</button>
+</div>
+
+<style>
+.music{max-width:760px;margin:0 auto;padding-top:8px}
+.music h3,.quiz h3{font-size:22px;font-weight:900;margin:0 0 4px}
+.music p{margin:0 0 14px;color:var(--soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:2px solid var(--sage-d);background:transparent;border-radius:999px;min-height:44px;padding:8px 18px;font-weight:800;font-size:15px}
+.chip.on{background:var(--sage);border-color:var(--sage);color:var(--navy)}
+.chip.sh{border-color:var(--rose)}
+.chip.sh.on{background:var(--wine);border-color:var(--wine);color:var(--cream)}
+#now{margin-top:12px;font-size:15px;color:var(--soft);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#pp{border:0;background:var(--sage-l);border-radius:99px;min-height:40px;padding:6px 16px;font-weight:800}
+</style>
+<section class="band music">
+  <h3>soundtrack</h3>
+  <p>pick one, or let it shuffle. it hushes while a video plays.</p>
+  <div class="chips" id="chips"></div>
+  <div id="now"><span id="nowtxt">nothing playing</span><button id="pp">pause</button></div>
+</section>
+
+<style>
+#finale{display:none;max-width:760px;margin:0 auto}
+#finale.show{display:block}
+#finale>h3{font-size:clamp(30px,5vw,44px);font-weight:900;line-height:1.05;margin:0 0 8px;color:var(--wine);text-wrap:balance}
+:root[data-theme=dark] #finale>h3{color:var(--rose)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #finale>h3{color:var(--rose)}}
+.lede{color:var(--soft);margin:0 0 24px}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px);margin-bottom:20px}
+.q{margin:0 0 20px}.q p{font-weight:800;margin:0 0 10px}
+.unr{font-size:15px;color:var(--soft);margin:0 0 18px}
+.unr button{border:0;background:var(--sage-l);border-radius:99px;padding:4px 12px;margin:2px;font-weight:700;font-size:14px;min-height:32px}
+#reveal{background:var(--wine);color:var(--cream)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
+.rc{background:var(--navy);color:var(--cream);border-radius:20px;padding:16px 18px}
+.rc small{color:#b3bccd;font-size:13px;display:block}
+.rc b{display:block;font-size:26px;font-weight:900;line-height:1.15;margin:4px 0 6px}
+.rc span{font-size:14px;color:#dfe6d9}
+.board{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:28px minmax(0,8em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.row .rk{color:var(--soft);font-weight:800;text-align:right}
+.row .who{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .tr{height:14px;background:var(--sage-l);border-radius:99px;overflow:hidden}
+.row .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--sage),var(--rose));border-radius:99px}
+.row .pts{font-weight:800;white-space:nowrap;text-align:right}
+.row .pts small{font-weight:600;color:var(--soft);margin-left:6px}
+@media(max-width:520px){.row{grid-template-columns:22px minmax(0,6em) minmax(0,1fr) auto}.row .pts small{display:none}}
+.note{text-align:center;padding-top:16px}
+.note h3{font-size:28px;font-weight:900;margin:0 0 8px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding-bottom:48px}
+</style>
+<section class="band" id="finale">
+  <h3>you found every star</h3>
+  <p class="lede">three quick questions, then the stars weigh in.</p>
+  <div class="quiz">
+    <p class="unr" id="unr"></p>
+    <div id="qs"></div>
+    <button class="btn" id="reveal" disabled>see what the stars say</button>
+    <div id="out"></div>
+  </div>
+  <div class="note">
+    <h3>one more, from me</h3>
+    <p>a note from saksham goes here.</p>
+  </div>
+</section>
+<footer>made with love, for your birthday</footer>
+
+<style>
+#modal{position:fixed;inset:0;z-index:40;background:#0b1426e8;display:none;align-items:center;justify-content:center;padding:16px}
+#modal.show{display:flex}
+.card{background:var(--navy);color:var(--cream);border-radius:26px;width:min(820px,100%);max-height:100%;display:flex;flex-direction:column;overflow:auto;box-shadow:0 30px 80px #000a}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 10px 22px}
+.top h4{margin:0;font-size:22px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#x{background:var(--navy2);border:0;border-radius:50%;width:44px;height:44px;font-size:22px;flex:none}
+.vbox{background:#000;display:grid;place-items:center;min-height:200px}
+video{display:block;width:100%;max-height:min(58vh,600px);background:#000}
+.soon{padding:60px 20px;color:#c9d2e2;text-align:center}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 16px}
+.seg{display:inline-flex;background:var(--navy2);border-radius:99px;padding:4px}
+.seg button{border:0;background:none;font-weight:800;min-width:56px;min-height:40px;border-radius:99px}
+.seg button.on{background:var(--sage);color:var(--navy)}
+#another{background:var(--wine);color:var(--cream)}
+#markw{background:none;border:2px solid var(--navy2);color:#c9d2e2;font-size:15px;min-height:44px}
+#rate{display:none;border-top:1px solid var(--navy2);padding:14px 22px 20px}
+#rate.show{display:block}
+#rate p{margin:0 0 8px;font-weight:800}
+.rr{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:4px 0}
+.rr span{font-size:15px;color:#dfe6d9}
+.stars{display:flex}
+.stars button{border:0;background:none;width:42px;height:42px;padding:6px;color:#4a5f8c;transition:transform .15s,color .15s}
+.stars button.on{color:#f0d7a0}
+.stars button:hover{transform:scale(1.15)}
+.stars svg{width:100%;height:100%}
+</style>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="who">
+  <div class="card">
+    <div class="top"><h4 id="who"></h4><button id="x" aria-label="close">&times;</button></div>
+    <div class="vbox" id="vbox"></div>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="speed"><button data-s="1">1×</button><button data-s="2">2×</button></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="markw"></button>
+        <button class="btn" id="another">another one</button>
+      </div>
+    </div>
+    <div id="rate">
+      <p>rate it</p>
+      <div id="rrows"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+// ---- edit these ----
+const VIDEOS = [
+  {name:'shreya', src:'v/01.mp4', dur:138}, {name:'bella', src:'v/02.mp4', dur:139},
+  {name:'tanisha', src:'v/03.mp4', dur:114}, {name:'simran', src:'v/04.mp4', dur:30},
+  {name:'jay', src:'v/05.mp4', dur:25},  {name:'jonathan', src:'v/06.mp4', dur:55},
+  {name:'ashley', src:'v/07.mp4', dur:35},  {name:'shourya', src:'v/08.mp4', dur:9},
+  {name:'krisha', src:'v/09.mp4', dur:6},   {name:'aisha', src:'v/10.mp4', dur:9},
+  {name:'kavya', src:'v/11.mp4', dur:17}, {name:'steven', src:'v/12.mp4', dur:10},
+  {name:'papa', src:'v/13.mp4', dur:19}, {name:'mama in law', src:'v/14.mp4', dur:57},
+  {name:'papa in law', src:'v/15.mp4', dur:4}, {name:'ishaan', src:'v/16.mp4', dur:9},
+  {name:'aryan', src:'v/17.mp4', dur:11}, {name:'aryan encore', src:'v/18.mp4', dur:7},
+  {name:'mama', src:'v/19.mp4', dur:25}
+];
+const SONGS = [
+  {t:'self control', src:'music/self-control.mp3'},
+  {t:'pink + white', src:'music/pink-white.mp3'},
+  {t:'nights', src:'music/nights.mp3'},
+  {t:'nikes', src:'music/nikes.mp3'},
+  {t:'thinkin bout you', src:'music/thinkin-bout-you.mp3'},
+  {t:'lost', src:'music/lost.mp3'},
+  {t:'be yourself', src:'music/be-yourself.mp3'}
+];
+const CATS = ['entertaining', 'genuine', 'made me emotional'];
+// --------------------
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+               set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let seen = new Set(store.get('bday-seen2', []));        // names
+let rates = store.get('bday-rate', {});                  // name -> [e,g,m]
+let answers = store.get('bday-quiz', {});                // q -> name
+let speed = store.get('bday-speed', 1);
+let cur = -1;
+const fmt = s => { if(!s) return ''; const m=Math.floor(s/60), r=Math.round(s%60); return m? m+':'+String(r).padStart(2,'0') : r+'s'; };
+const nm = i => VIDEOS[i].name;
+const total = n => { const r = rates[n]; return r && r.every(x=>x>0) ? r[0]+r[1]+r[2] : null; };
+const STARP = '<path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z"/>';
+
+// dust
+$('#dust').innerHTML = Array.from({length:90}, (_, i) => {
+  const r = (Math.sin(i*12.9898)*43758.5453)%1, q=(Math.sin(i*78.233)*12345.678)%1;
+  const x=Math.abs(r)*100, y=Math.abs(q)*100, sz=1+Math.abs(r*q)*2.4;
+  return `<i class="d" style="left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;opacity:${.3+Math.abs(q)*.6};animation-delay:${(i%9)*.45}s"></i>`;
+}).join('');
+
+const STAR = '<svg viewBox="0 0 24 24" fill="#1A2B4C"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>';
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#F2E9DC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+const sky = $('#sky'), lines = $('#lines');
+VIDEOS.forEach((v, i) => {
+  const b = document.createElement('button');
+  b.className = 'node';
+  b.innerHTML = `<span class="orb"></span><span class="nm"></span><span class="ln"></span>`;
+  b.querySelector('.nm').textContent = v.name;
+  b.addEventListener('click', () => openV(i));
+  sky.appendChild(b);
+});
+const nodes = [...sky.querySelectorAll('.node')];
+
+function layout(){
+  const W = sky.clientWidth, n = VIDEOS.length;
+  const cols = W < 520 ? 2 : W < 860 ? 3 : 4, rows = Math.ceil(n/cols);
+  const rowH = W < 520 ? 160 : 190, H = rows*rowH + 70;
+  sky.style.height = H + 'px';
+  const pts = [];
+  for(let i=0;i<n;i++){
+    const r = Math.floor(i/cols); let c = i%cols; if(r%2) c = cols-1-c;
+    const jx = Math.sin(i*2.7)*0.17, jy = Math.cos(i*1.9)*0.1;
+    const x = (c + .5 + jx) * W/cols, y = 55 + (r + .5 + jy) * rowH;
+    pts.push([x,y]);
+    nodes[i].style.left = x+'px'; nodes[i].style.top = (y-14)+'px';
+  }
+  lines.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  lines.innerHTML = pts.slice(1).map((p,i)=>`<line x1="${pts[i][0]}" y1="${pts[i][1]-14}" x2="${p[0]}" y2="${p[1]-14}" stroke="#F2E9DC" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="3 7"/>`).join('');
+}
+const ro = new ResizeObserver(layout); ro.observe(sky);
+
+function save(){ store.set('bday-seen2', [...seen]); store.set('bday-rate', rates); store.set('bday-quiz', answers); }
+
+function paint(){
+  nodes.forEach((b,i) => {
+    const s = seen.has(nm(i)), t = total(nm(i));
+    b.classList.toggle('seen', s);
+    b.querySelector('.orb').innerHTML = s ? CHECK : STAR;
+    b.querySelector('.ln').textContent = t != null ? t + ' / 15' : fmt(VIDEOS[i].dur);
+    b.setAttribute('aria-label', nm(i) + (s ? ', watched' : ''));
+  });
+  const n = VIDEOS.length, k = VIDEOS.filter(v=>seen.has(v.name)).length;
+  $('#progtxt').innerHTML = `<b>${k} of ${n}</b> stars lit`;
+  $('#bar').style.width = (k/n*100)+'%';
+  const done = k === n;
+  const wasShown = $('#finale').classList.contains('show');
+  $('#finale').classList.toggle('show', done);
+  if(done) paintQuiz();
+  save();
+  return done && !wasShown;
+}
+
+// ---- music ----
+const audio = new Audio(); audio.volume = .5;
+let song = -1, shuffle = false, wantMusic = false, failed = new Set();
+const chips = $('#chips');
+chips.innerHTML = SONGS.map((s,i)=>`<button class="chip" data-i="${i}">${esc(s.t)}</button>`).join('') + `<button class="chip sh" data-i="sh">shuffle</button>`;
+function paintChips(){
+  chips.querySelectorAll('.chip').forEach(c => {
+    c.classList.toggle('on', c.dataset.i==='sh' ? shuffle : (+c.dataset.i===song && !shuffle));
+  });
+  $('#nowtxt').textContent = song<0 ? 'nothing playing' : (failed.has(song) ? `couldn't load "${SONGS[song].t}"` : 'now playing: ' + SONGS[song].t + (shuffle?' (shuffle)':''));
+  $('#pp').textContent = audio.paused ? 'play' : 'pause';
+}
+function playSong(i){ song = i; audio.src = SONGS[i].src; wantMusic = true; audio.play().catch(()=>{}); paintChips(); }
+function nextShuffle(){
+  const pool = SONGS.map((_,i)=>i).filter(i=>i!==song && !failed.has(i));
+  if(pool.length) playSong(pool[Math.floor(Math.random()*pool.length)]);
+}
+audio.addEventListener('error', () => { if(song>=0){ failed.add(song); paintChips(); if(shuffle) nextShuffle(); } });
+audio.addEventListener('ended', () => shuffle ? nextShuffle() : (audio.currentTime=0, audio.play().catch(()=>{})));
+audio.addEventListener('play', paintChips); audio.addEventListener('pause', paintChips);
+chips.addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if(!c) return;
+  if(c.dataset.i==='sh'){ shuffle = !shuffle; if(shuffle) nextShuffle(); else paintChips(); }
+  else { shuffle = false; playSong(+c.dataset.i); }
+});
+$('#pp').addEventListener('click', () => {
+  if(song<0){ playSong(0); return; }
+  if(audio.paused){ wantMusic = true; audio.play().catch(()=>{}); } else { wantMusic = false; audio.pause(); }
+});
+
+// ---- ratings ----
+function paintRate(){
+  const n = nm(cur), r = rates[n] || [0,0,0];
+  $('#rate').classList.toggle('show', seen.has(n));
+  $('#rrows').innerHTML = CATS.map((c,ci)=>`<div class="rr"><span>${esc(c)}</span><div class="stars" role="group" aria-label="${esc(c)}">${
+    [1,2,3,4,5].map(v=>`<button data-c="${ci}" data-v="${v}" class="${v<=r[ci]?'on':''}" aria-label="${v} of 5"><svg viewBox="0 0 24 24" fill="currentColor">${STARP}</svg></button>`).join('')
+  }</div></div>`).join('');
+}
+$('#rrows').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const n = nm(cur), r = rates[n] || [0,0,0];
+  r[+b.dataset.c] = +b.dataset.v; rates[n] = r;
+  paintRate(); paint();
+});
+
+// ---- video modal ----
+const modal = $('#modal'), vbox = $('#vbox');
+let vid = null;
+function setSpeed(s){
+  speed = s; store.set('bday-speed', s);
+  document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', +b.dataset.s === s));
+  if(vid) vid.playbackRate = s;
+}
+function markBtn(){ $('#markw').textContent = seen.has(nm(cur)) ? 'watched ✓' : 'mark watched'; }
+function watched(i){ if(seen.has(nm(i))) return; seen.add(nm(i)); paint(); markBtn(); paintRate(); }
+function openV(i){
+  if(vid){ vid.pause(); }
+  cur = i; const v = VIDEOS[i];
+  $('#who').textContent = 'from ' + v.name;
+  vbox.innerHTML = '<video controls playsinline preload="auto"></video>';
+  vid = vbox.querySelector('video'); vid.src = v.src; vid.playbackRate = speed;
+  vid.addEventListener('loadedmetadata', () => { vid.playbackRate = speed; });
+  vid.addEventListener('timeupdate', () => { if(vid.duration && vid.currentTime/vid.duration > .9) watched(i); });
+  vid.addEventListener('ended', () => watched(i));
+  vid.play().catch(()=>{});
+  if(!audio.paused) audio.pause();
+  markBtn(); paintRate(); modal.classList.add('show'); $('#x').focus();
+}
+function closeV(){
+  if(vid){ vid.pause(); vid.removeAttribute('src'); vid.load(); }
+  vid = null; vbox.innerHTML = ''; modal.classList.remove('show');
+  if(wantMusic && song>=0 && !failed.has(song)) audio.play().catch(()=>{});
+  if($('#finale').classList.contains('show') && justFinished){ justFinished = false; $('#finale').scrollIntoView({behavior:'smooth'}); }
+  else if(nodes[cur]) nodes[cur].focus();
+}
+let justFinished = false;
+function randomV(){
+  const un = VIDEOS.map((_,i)=>i).filter(i=>!seen.has(nm(i)) && i!==cur);
+  const pool = un.length ? un : VIDEOS.map((_,i)=>i).filter(i=>i!==cur);
+  if(pool.length) openV(pool[Math.floor(Math.random()*pool.length)]);
+}
+$('#x').addEventListener('click', closeV);
+modal.addEventListener('click', e => { if(e.target === modal) closeV(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape' && modal.classList.contains('show')) closeV(); });
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => setSpeed(+b.dataset.s)));
+$('#another').addEventListener('click', randomV);
+$('#surprise').addEventListener('click', randomV);
+$('#markw').addEventListener('click', () => { const n = nm(cur); seen.has(n) ? seen.delete(n) : seen.add(n); paint(); markBtn(); paintRate(); });
+$('#reset').addEventListener('click', () => { seen = new Set(); rates = {}; answers = {}; $('#out').innerHTML=''; paint(); });
+
+// ---- quiz + scoreboard ----
+const QS = [
+  {k:'bf', q:"who's your best friend?"},
+  {k:'lc', q:'who here are you least close with?'},
+  {k:'top', q:'who do you think got the highest overall score?'}
+];
+function paintQuiz(){
+  const unrated = VIDEOS.map((v,i)=>i).filter(i=>total(nm(i))==null);
+  $('#unr').innerHTML = unrated.length
+    ? `still unrated, for a fair scoreboard: ${unrated.map(i=>`<button data-o="${i}">${esc(nm(i))}</button>`).join(' ')}`
+    : 'everyone is rated.';
+  $('#qs').innerHTML = QS.map(q=>`<div class="q"><p>${esc(q.q)}</p><div class="chips">${
+    VIDEOS.map(v=>`<button class="chip ${answers[q.k]===v.name?'on':''}" data-q="${q.k}" data-n="${esc(v.name)}">${esc(v.name)}</button>`).join('')
+  }</div></div>`).join('');
+  $('#reveal').disabled = !QS.every(q=>answers[q.k]);
+}
+$('#unr').addEventListener('click', e => { const b = e.target.closest('button'); if(b) openV(+b.dataset.o); });
+$('#qs').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if(!b) return;
+  answers[b.dataset.q] = b.dataset.n; save(); paintQuiz();
+  if($('#out').innerHTML) reveal();
+});
+function reveal(){
+  const rated = VIDEOS.map(v=>v.name).filter(n=>total(n)!=null);
+  if(!rated.length){ $('#out').innerHTML = '<p class="unr" style="margin-top:16px">rate a few videos first, then the stars can guess.</p>'; return; }
+  const heart = n => rates[n][1] + rates[n][2];   // genuine + emotional
+  const bf = [...rated].sort((a,b)=> heart(b)-heart(a) || total(b)-total(a))[0];
+  const lc = [...rated].sort((a,b)=> total(a)-total(b) || heart(a)-heart(b))[0];
+  const board = [...rated].sort((a,b)=> total(b)-total(a));
+  const top = board[0], tied = board.filter(n=>total(n)===total(top));
+  const line = (pick, said, yes, no) => pick===said ? yes : `you said ${esc(said)}. ${no}`;
+  $('#out').innerHTML = `
+    <div class="res">
+      <div class="rc"><small>best friend, by the stars</small><b>${esc(bf)}</b><span>${line(bf, answers.bf, 'you and the stars agree.', 'the genuine + emotional stars say otherwise.')}</span></div>
+      <div class="rc"><small>least close, by the stars</small><b>${esc(lc)}</b><span>${line(lc, answers.lc, 'the stars saw it too.', 'the stars think it’s a closer call.')}</span></div>
+      <div class="rc"><small>highest score${tied.length>1?' (a tie)':''}</small><b>${tied.map(esc).join(', ')} · ${total(top)}/15</b><span>${tied.includes(answers.top) ? 'called it.' : 'you said '+esc(answers.top)+'. so close.'}</span></div>
+    </div>
+    <h3>scoreboard</h3>
+    <div class="board">${board.map((n,i)=>{ const r = rates[n]; return `
+      <div class="row"><span class="rk">${i+1}</span><span class="who">${esc(n)}</span><span class="tr"><i style="width:${total(n)/15*100}%"></i></span><span class="pts">${total(n)}<small>${r[0]} · ${r[1]} · ${r[2]}</small></span></div>`; }).join('')}
+    </div>
+    <p class="unr" style="margin:12px 0 0">points out of 15: entertaining · genuine · made me emotional</p>`;
+}
+$('#reveal').addEventListener('click', reveal);
+
+// gate
+$('#open').addEventListener('click', () => { $('#gate').classList.add('gone'); playSong(0); });
+
+setSpeed(speed); paint(); paintChips();
+// when the last star lights inside the player, scroll to the quiz on close
+const fin = $('#finale');
+const mo = new MutationObserver(() => { if(fin.classList.contains('show') && modal.classList.contains('show')) justFinished = true; });
+mo.observe(fin, {attributes:true, attributeFilter:['class']});
+}
+</script>
+</body>
+</html>
